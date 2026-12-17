@@ -1,104 +1,310 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luís Guilherme Amaral</title>
-<meta name="description" content="Luís Guilherme Amaral: economist and applied researcher in urban conflict, data science and AI for public safety.">
+<meta name="description" content="Luís Guilherme Amaral: computational social science and data science for public policy. Economist (USP), MSc in Computer Science (UFPE), Research Associate at LEME.">
 <style>
-  :root { --fg: #24292f; --muted: #57606a; --line: #d0d7de; --link: #0b5cad; --bg: #ffffff; }
+  :root { --fg: #1f2328; --muted: #59636e; --line: #d8dee4; --card: #f6f8fa; --accent: #0e5a7a; --bg: #ffffff; }
   @media (prefers-color-scheme: dark) {
-    :root { --fg: #e6edf3; --muted: #9da7b3; --line: #30363d; --link: #6cb6ff; --bg: #0d1117; }
+    :root { --fg: #e6edf3; --muted: #9da7b3; --line: #30363d; --card: #161b22; --accent: #58b4d8; --bg: #0d1117; }
   }
+  html[data-lang="pt"] .en, html:not([data-lang="pt"]) .pt { display: none !important; }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
   body { margin: 0; background: var(--bg); color: var(--fg);
-         font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 40px; }
-  a { color: var(--link); text-decoration: none; }
+         font: 16.5px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  header { display: flex; gap: 28px; align-items: center; }
-  header img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-  h1 { margin: 0 0 4px; font-size: 2rem; line-height: 1.2; }
-  .tagline { margin: 0 0 10px; color: var(--muted); }
-  .links a + a::before { content: "|"; color: var(--muted); margin: 0 10px 0 6px; }
-  h2 { font-size: 1.25rem; margin: 2.4rem 0 1rem; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
-  h3 { font-size: 1rem; margin: 1.4rem 0 .6rem; color: var(--muted); font-weight: 600; }
-  ul { padding-left: 1.2rem; }
-  li { margin-bottom: .8rem; }
+
+  .top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top-in { max-width: 1000px; margin: 0 auto; padding: 10px 22px; display: flex; align-items: center; gap: 22px; }
+  .top .brand { font-weight: 700; color: var(--fg); margin-right: auto; }
+  .top nav a { color: var(--muted); margin-left: 18px; font-size: .95rem; }
+  .top nav a:hover { color: var(--accent); }
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .lang button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .85rem;
+                 padding: 3px 10px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  main { max-width: 1000px; margin: 0 auto; padding: 40px 22px 32px; }
+  .hero { display: flex; gap: 32px; align-items: center; }
+  .hero img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  h1 { margin: 0 0 4px; font-size: 2.1rem; line-height: 1.2; }
+  .tagline { margin: 0 0 4px; font-size: 1.15rem; color: var(--accent); font-weight: 600; }
+  .roles { margin: 0 0 14px; color: var(--muted); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .buttons a { border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; font-size: .92rem; }
+  .buttons a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  h2 { font-size: 1.35rem; margin: 3rem 0 1.1rem; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.02rem; margin: 0 0 .4rem; line-height: 1.35; }
+  h4 { font-size: .95rem; margin: 1.6rem 0 .6rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 0 0 1rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .card p { margin: 0 0 .7rem; font-size: .96rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-block; font-size: .78rem; line-height: 1.5; padding: 0 8px; border-radius: 999px;
+          border: 1px solid var(--line); color: var(--muted); background: var(--bg); white-space: nowrap; }
+  .chip.lang-chip { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+  .app { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .app img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; display: block;
+             border-bottom: 1px solid var(--line); }
+  .app .body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .app .body p { margin: 0; }
+  .app .title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .app .links { margin-top: auto; display: flex; gap: 16px; font-size: .93rem; }
+
+  ul.pubs { padding-left: 1.2rem; }
+  ul.pubs li { margin-bottom: .9rem; }
   .with { font-style: italic; color: var(--muted); }
-  .xp { list-style: none; padding: 0; }
+
+  .repos { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 10px; }
+  .repos li { padding: 14px 18px; border-top: 1px solid var(--line); }
+  .repos li:first-child { border-top: 0; }
+  .repos .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 2px; }
+  .repos .head a { font-weight: 600; }
+  .repos p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .xp { list-style: none; padding: 0; margin: 0; }
   .xp li { display: flex; justify-content: space-between; gap: 16px; margin-bottom: .55rem; }
   .xp .when { color: var(--muted); white-space: nowrap; }
-  footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
-  @media (max-width: 560px) {
-    header { flex-direction: column; text-align: center; }
+
+  footer { max-width: 1000px; margin: 0 auto; padding: 24px 22px 40px; color: var(--muted); font-size: .85rem;
+           border-top: 1px solid var(--line); }
+
+  @media (max-width: 760px) {
+    .top nav { display: none; }
+    .hero { flex-direction: column; text-align: center; }
+    .buttons { justify-content: center; }
+    .grid { grid-template-columns: 1fr; }
     .xp li { flex-direction: column; gap: 0; }
   }
 </style>
 </head>
 <body>
+
+<div class="top"><div class="top-in">
+  <a class="brand" href="#">Luís Amaral</a>
+  <nav>
+    <a href="#about"><span class="en">About</span><span class="pt">Sobre</span></a>
+    <a href="#research"><span class="en">Research</span><span class="pt">Pesquisa</span></a>
+    <a href="#applications"><span class="en">Applications</span><span class="pt">Aplicações</span></a>
+    <a href="#code"><span class="en">Code</span><span class="pt">Código</span></a>
+    <a href="#experience"><span class="en">Experience</span><span class="pt">Experiência</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="en" aria-pressed="true">EN</button>
+    <button type="button" data-l="pt" aria-pressed="false">PT</button>
+  </div>
+</div></div>
+
 <main>
 
-<header>
-  <img src="https://github.com/luisgbamaral.png" alt="Photo of Luís Guilherme Amaral">
+<section class="hero">
+  <img src="https://github.com/luisgbamaral.png" alt="Luís Guilherme Amaral">
   <div>
     <h1>Luís Guilherme Amaral</h1>
-    <p class="tagline">Economist | Urban Conflict Research and Data Analysis</p>
-    <nav class="links">
-      <!-- <a href="cv/CV_en_Luis_Amaral.pdf">CV (English)</a> -->
-      <!-- <a href="cv/CV_pt_Luis_Amaral.pdf">CV (Português)</a> -->
+    <p class="tagline">
+      <span class="en">Computational Social Science | Data Science for Public Policy</span>
+      <span class="pt">Ciência Social Computacional | Ciência de Dados para Políticas Públicas</span>
+    </p>
+    <p class="roles">
+      <span class="en">Economist (USP) | MSc in Computer Science (UFPE) | Research Associate at LEME | Founder and CTO at PredIATech</span>
+      <span class="pt">Economista (USP) | Mestrado em Ciência da Computação (UFPE) | Pesquisador Associado no Leme | Fundador e CTO da PredIATech</span>
+    </p>
+    <div class="buttons">
+      <a class="primary en" href="cv/Luis_Amaral_CV_en.pdf">CV (PDF)</a>
+      <a class="primary pt" href="cv/Luis_Amaral_CV_pt.pdf">Currículo (PDF)</a>
       <a href="https://www.linkedin.com/in/lu%C3%ADsamaral/">LinkedIn</a>
       <a href="https://github.com/luisgbamaral">GitHub</a>
       <a href="mailto:luisamaral@insightcorelgba.com">Email</a>
-    </nav>
+    </div>
   </div>
-</header>
+</section>
 
-<h2>About</h2>
-<p>I am an economist and applied researcher with experience in urban conflict research, desk-based research, and the construction and validation of quantitative datasets. My work includes extracting and classifying information from news sources, analysing urban conflict patterns, and supporting international research projects.</p>
-<p>I am a Research Associate at LEME, the Laboratory for Violence Reduction, where I apply data science and econometric methods to investigate urban conflict dynamics in communities in Rio de Janeiro and use news sources and natural language processing to build datasets on territorial control. I am also the Founder and CTO of PredIATech, an AI-for-Good company based in northeastern Brazil, developing solutions that promote social well-being through public safety.</p>
-<p>I hold a BSc in Economics from the University of São Paulo (USP) and am completing an MSc in Computer Science at the Federal University of Pernambuco (UFPE), with research on hybrid models for spatiotemporal urban conflict forecasting, focusing on the correction of spatial prediction errors and residual spatial dependence in graph-based deep learning models.</p>
-<p>Email: <a href="mailto:luisamaral@insightcorelgba.com">luisamaral@insightcorelgba.com</a></p>
+<section id="about">
+  <h2><span class="en">About</span><span class="pt">Sobre</span></h2>
+  <p class="en">I am an economist and applied researcher working at the intersection of data science, economics and artificial intelligence. I build datasets and models from public records, administrative microdata and news text, and use them to measure and inform public policy, mainly in public safety, territorial control and labor markets.</p>
+  <p class="pt">Sou economista e pesquisador aplicado, atuando na interseção entre ciência de dados, economia e inteligência artificial. Construo bases de dados e modelos a partir de registros públicos, microdados administrativos e textos de notícias, e os uso para medir e subsidiar políticas públicas, principalmente em segurança pública, controle territorial e mercado de trabalho.</p>
+  <p class="en">At LEME, the Laboratory for Violence Reduction, I apply data science and econometric methods to investigate urban conflict dynamics in communities in Rio de Janeiro and use news sources and natural language processing to build datasets on territorial control. At PredIATech, the company I founded, I lead the development of guardIA, a spatiotemporal crime forecasting model. I am completing an MSc in Computer Science at UFPE on the correction of spatial prediction errors in graph-based deep learning models.</p>
+  <p class="pt">No Leme (Laboratório de Redução da Violência), aplico ciência de dados e econometria para compreender dinâmicas criminais em comunidades da cidade do Rio de Janeiro e utilizo NLP para construir bases de dados sobre controle territorial a partir de notícias. Na PredIATech, empresa que fundei, lidero o desenvolvimento do guardIA, um modelo espaço-temporal de predição de crimes. Concluo o mestrado em Ciência da Computação na UFPE, sobre a correção do viés espacial nas previsões de modelos de deep learning baseados em grafos.</p>
+</section>
 
-<h2>Research</h2>
-<h3>Presented</h3>
-<ul>
-  <li><strong>AutoFAR: An Intelligent Hybrid System for Boosting Autoformer Forecasts.</strong>
-    Hybrid forecasting model based on the Transformer architecture. Presented at BRACIS 2025 (XXXV Brazilian Conference on Intelligent Systems), Fortaleza.</li>
-  <li><strong>Measuring the Use of Law and Economics in Brazilian Supreme Court Decisions Using Supervised Learning</strong> (title translated from Portuguese),
-    <span class="with">with Guilherme Mendes Resende and Paulo Salgado Gomes de Mattos Neto</span>.
-    Presented at the XVIII Congress of the Brazilian Law and Economics Association (ABDE), Brasília, 2025.
-    <a href="https://github.com/luisgbamaral/ScrapTF">Code</a></li>
-</ul>
-<h3>Ongoing</h3>
-<ul>
-  <li><strong>Spatiotemporal urban conflict forecasting.</strong> Master's dissertation (UFPE) investigating hybrid approaches to correcting spatial prediction errors in graph-based deep learning models.</li>
-  <li><strong>Urban conflicts and territorial control.</strong> Use of news sources and NLP to map territorial control and the dynamics of urban conflicts, supporting causal research while accounting for selection bias.</li>
-  <li><strong>Trade and public perceptions.</strong> Analysis of Brazilian public perceptions of Brazil–China trade tariffs and their environmental implications using news sources and NLP.
-    <span class="with">Joint research involving UFPE and the Central University of Finance and Economics (CUFE), China.</span></li>
-</ul>
+<section id="research">
+  <h2><span class="en">Research</span><span class="pt">Pesquisa</span></h2>
+  <div class="grid">
+    <div class="card">
+      <h3><span class="en">Urban conflict and territorial control</span><span class="pt">Conflitos urbanos e controle territorial</span></h3>
+      <p class="en">Event data on armed violence, police operations and territorial control in Rio de Janeiro, extracted from news with web scraping, large language models and fine-tuned BERT models, and validated against human coding (Krippendorff's alpha). The data feed causal research on territorial control that accounts for selection bias.</p>
+      <p class="pt">Bases de eventos sobre violência armada, operações policiais e controle territorial no Rio de Janeiro, extraídas de notícias com web scraping, LLMs e modelos BERT ajustados, e validadas contra codificação humana (alfa de Krippendorff). As bases servem de insumo para inferência causal sobre o controle territorial, considerando o viés de seleção.</p>
+      <div class="chips"><span class="chip">LEME</span><span class="chip">UC San Diego</span><span class="chip">NLP</span><span class="chip"><span class="en">causal inference</span><span class="pt">inferência causal</span></span></div>
+    </div>
+    <div class="card">
+      <h3><span class="en">Crime forecasting and spatial bias in AI</span><span class="pt">Previsão de crimes e viés espacial em IA</span></h3>
+      <p class="en">Hybrid models that correct the spatial errors graph-based deep learning models make when forecasting crime, and the residual spatial dependence they leave behind. This is the topic of my MSc dissertation and the basis of guardIA at PredIATech.</p>
+      <p class="pt">Modelos híbridos que corrigem os erros espaciais de modelos de deep learning baseados em grafos na previsão de crimes e a dependência espacial que fica nos resíduos. É o tema da minha dissertação de mestrado e a base do guardIA, na PredIATech.</p>
+      <div class="chips"><span class="chip">UFPE</span><span class="chip">PredIATech</span><span class="chip"><span class="en">graph neural networks</span><span class="pt">redes neurais em grafos</span></span><span class="chip"><span class="en">spatial statistics</span><span class="pt">estatística espacial</span></span></div>
+    </div>
+    <div class="card">
+      <h3><span class="en">Public data infrastructure for policy</span><span class="pt">Infraestrutura de dados públicos para políticas</span></h3>
+      <p class="en">Pipelines that turn administrative microdata into tables governments can use. For the Government of Pernambuco, an AWS data lake (Bronze–Silver–Gold) processing millions of labor market records. For a 2,000-hectare reforestation study, the integration of socioeconomic, land-use, weather and water resources data.</p>
+      <p class="pt">Pipelines que transformam microdados administrativos em tabelas prontas para uso pelo governo. Para o Governo de Pernambuco, um data lake na AWS (Bronze–Silver–Gold) com milhões de registros do mercado de trabalho. Para um estudo de reflorestamento de 2.000 hectares, a integração de dados socioeconômicos, de uso do solo, clima e recursos hídricos.</p>
+      <div class="chips"><span class="chip"><span class="en">Government of Pernambuco</span><span class="pt">Governo de Pernambuco</span></span><span class="chip">AWS</span><span class="chip">SQL</span><span class="chip"><span class="en">microdata</span><span class="pt">microdados</span></span></div>
+    </div>
+    <div class="card">
+      <h3><span class="en">Text as data: law, politics and public opinion</span><span class="pt">Texto como dado: direito, política e opinião pública</span></h3>
+      <p class="en">Supervised learning and NLP applied to court decisions, political communication and news: the use of law and economics in Brazilian Supreme Court rulings, antidemocratic rhetoric on Telegram in the 2022 election, and public perceptions of Brazil–China trade.</p>
+      <p class="pt">Aprendizado supervisionado e NLP aplicados a decisões judiciais, comunicação política e notícias: o uso da análise econômica do direito nas decisões do STF, a retórica antidemocrática no Telegram na eleição de 2022 e a percepção pública sobre o comércio Brasil–China.</p>
+      <div class="chips"><span class="chip">NLP</span><span class="chip"><span class="en">supervised learning</span><span class="pt">aprendizado supervisionado</span></span><span class="chip">UFPE–CUFE</span></div>
+    </div>
+  </div>
 
-<h2>Experience</h2>
-<ul class="xp">
-  <li><span><strong>Research Associate, Causal Inference and Data Science</strong>, LEME</span><span class="when">Mar. 2026 – present</span></li>
-  <li><span><strong>Founder and CTO</strong>, PredIATech</span><span class="when">Jan. 2025 – present</span></li>
-  <li><span><strong>Research Consultant, Armed Violence Data</strong>, researchers at the University of California San Diego</span><span class="when">Aug. – Dec. 2026</span></li>
-  <li><span><strong>AI Research Fellow</strong>, Federation of Industries of the State of Pernambuco (FIEPE)</span><span class="when">Aug. 2025 – Aug. 2026</span></li>
-  <li><span><strong>Data Engineer, Research Fellow</strong>, Government of the State of Pernambuco</span><span class="when">Jan. 2025 – Jun. 2026</span></li>
-  <li><span><strong>Socioeconomic Data Coordinator</strong>, Cooperativa BDI</span><span class="when">Oct. 2025 – Feb. 2026</span></li>
-  <li><span><strong>Macroeconomic Research Intern</strong>, Itaú Asset Management</span><span class="when">Feb. 2022 – Dec. 2023</span></li>
-  <li><span><strong>Product Management Intern</strong>, XP Inc.</span><span class="when">Mar. 2021 – Feb. 2022</span></li>
-  <li><span><strong>Volunteer Data Coder</strong>, University of Oxford, COVID-19 Government Response Tracker</span><span class="when">Jul. 2022 – Mar. 2023</span></li>
-  <li><span><strong>Undergraduate Research Fellow</strong>, CNPq</span><span class="when">Aug. 2020 – Aug. 2022</span></li>
-</ul>
+  <h4><span class="en">Papers and presentations</span><span class="pt">Artigos e apresentações</span></h4>
+  <ul class="pubs">
+    <li><strong>AutoFAR: An Intelligent Hybrid System for Boosting Autoformer Forecasts.</strong>
+      <span class="en">Hybrid forecasting model based on the Transformer architecture. Presented at BRACIS 2025 (Brazilian Conference on Intelligent Systems), Fortaleza.</span>
+      <span class="pt">Modelo híbrido baseado na arquitetura Transformer para previsão de séries temporais. Apresentado no BRACIS 2025 (Brazilian Conference on Intelligent Systems), Fortaleza.</span></li>
+    <li><strong class="en">Measuring the Use of Law and Economics in Brazilian Supreme Court Decisions Using Supervised Learning</strong><span class="en"> (title translated from Portuguese).</span>
+      <strong class="pt">Mensuração do Uso da Análise Econômica do Direito (AED) nas Decisões do STF por meio de Aprendizado Supervisionado.</strong>
+      <span class="with"><span class="en">With</span><span class="pt">Com</span> Guilherme Mendes Resende <span class="en">and</span><span class="pt">e</span> Paulo Salgado Gomes de Mattos Neto.</span>
+      <span class="en">Presented at the XVIII Congress of the Brazilian Law and Economics Association (ABDE), Brasília, 2025.</span>
+      <span class="pt">Apresentado no XVIII Congresso da Associação Brasileira de Direito e Economia (ABDE), Brasília, 2025.</span>
+      <a href="https://github.com/luisgbamaral/ScrapTF"><span class="en">Code</span><span class="pt">Código</span></a></li>
+  </ul>
 
-<h2>Service</h2>
-<ul>
-  <li>Invited reviewer, IJCNN 2027 (International Joint Conference on Neural Networks).</li>
-</ul>
+  <h4><span class="en">Ongoing</span><span class="pt">Em andamento</span></h4>
+  <ul class="pubs">
+    <li><strong><span class="en">Spatiotemporal urban conflict forecasting.</span><span class="pt">Previsão espaço-temporal de conflitos urbanos.</span></strong>
+      <span class="en">Master's dissertation (UFPE) investigating hybrid approaches to correcting spatial prediction errors in graph-based deep learning models.</span>
+      <span class="pt">Dissertação de mestrado (UFPE) sobre o uso de modelos híbridos para corrigir o viés espacial em modelos de deep learning baseados em grafos.</span></li>
+    <li><strong><span class="en">Urban conflicts and territorial control.</span><span class="pt">Conflitos urbanos e controle territorial.</span></strong>
+      <span class="en">Use of news sources and NLP to map territorial control and the dynamics of urban conflicts, supporting causal research while accounting for selection bias.</span>
+      <span class="pt">Uso de NLP em notícias para mapear o controle territorial e os conflitos entre facções criminosas, construindo uma base de dados para inferência causal sobre o controle territorial, considerando o viés de seleção.</span></li>
+    <li><strong><span class="en">Trade and public perceptions.</span><span class="pt">Comércio e percepção pública.</span></strong>
+      <span class="en">Brazilian public perceptions of Brazil–China trade tariffs and their environmental implications, using news sources and NLP.</span>
+      <span class="pt">Percepção pública brasileira sobre tarifas comerciais entre Brasil e China e seus impactos ambientais, com base em fontes jornalísticas e técnicas de NLP.</span>
+      <span class="with"><span class="en">Joint research between UFPE and the Central University of Finance and Economics (CUFE), China.</span><span class="pt">Pesquisa conjunta entre a UFPE e a Central University of Finance and Economics (CUFE), China.</span></span></li>
+  </ul>
+</section>
 
-<footer>Last updated: December 2026.</footer>
+<section id="applications">
+  <h2><span class="en">Applications</span><span class="pt">Aplicações</span></h2>
+  <div class="grid">
+    <div class="card app">
+      <a href="https://luisgbamaral.github.io/apuracao-2026-2turno/"><img src="assets/app-runoff.jpg" alt="Screenshot of the 2026 runoff dashboard" loading="lazy"></a>
+      <div class="body">
+        <div class="title">
+          <h3><span class="en">Live count of the 2026 presidential runoff</span><span class="pt">Apuração do 2º turno presidencial de 2026 ao vivo</span></h3>
+          <span class="chip lang-chip"><span class="en">Portuguese</span><span class="pt">Português</span></span>
+        </div>
+        <p class="en">Real-time results from the Superior Electoral Court (TSE) public data for Brazil, states and municipalities, with maps by state and by municipality.</p>
+        <p class="pt">Resultados em tempo real a partir dos dados públicos do TSE, para Brasil, estados e municípios, com mapas por estado e por município.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">GitHub Pages</span></div>
+        <div class="links">
+          <a href="https://luisgbamaral.github.io/apuracao-2026-2turno/"><span class="en">Open app</span><span class="pt">Abrir aplicação</span></a>
+          <a href="https://github.com/luisgbamaral/apuracao-2026-2turno"><span class="en">Code</span><span class="pt">Código</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="card app">
+      <a href="https://github.com/luisgbamaral/political-discourse-analysis"><img src="assets/app-discourse.jpg" alt="Screenshot of the Political Discourse Analysis dashboard" loading="lazy"></a>
+      <div class="body">
+        <div class="title">
+          <h3>Political Discourse Analysis: Brazil 2022</h3>
+          <span class="chip lang-chip"><span class="en">English</span><span class="pt">Inglês</span></span>
+        </div>
+        <p class="en">Dashboard that classifies 6,950 posts from the official Telegram channels of Lula and Bolsonaro (2021–2022) into seven categories, separating antidemocratic rhetoric from political accusations, and tracks an Antidemocratic Discourse Index by candidate.</p>
+        <p class="pt">Painel que classifica 6.950 postagens dos canais oficiais de Lula e Bolsonaro no Telegram (2021–2022) em sete categorias, separando retórica antidemocrática de acusações políticas, e acompanha um Índice de Discurso Antidemocrático por candidato.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">zero-shot BART</span></div>
+        <div class="links">
+          <a href="https://github.com/luisgbamaral/political-discourse-analysis"><span class="en">Code (runs locally)</span><span class="pt">Código (roda localmente)</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <h2><span class="en">Code</span><span class="pt">Código</span></h2>
+  <ul class="repos">
+    <li>
+      <div class="head"><a href="https://github.com/luisgbamaral/ScrapTF">ScrapTF</a><span class="chip lang-chip">EN / PT</span><span class="chip">Jupyter</span></div>
+      <p class="en">Replication code for the paper on the use of law and economics in STF rulings: scraping, labeling and a supervised classifier (SVC, over 92% accuracy).</p>
+      <p class="pt">Código de replicação do artigo sobre o uso da AED nas decisões do STF: coleta, rotulagem e classificador supervisionado (SVC, acurácia acima de 92%).</p>
+    </li>
+    <li>
+      <div class="head"><a href="https://github.com/luisgbamaral/political-discourse-analysis">political-discourse-analysis</a><span class="chip lang-chip">EN</span><span class="chip">Python</span></div>
+      <p class="en">End-to-end NLP pipeline on 2022 Brazilian election discourse on Telegram: automated ingestion, neural translation, zero-shot BART plus regex classification, and a Streamlit dashboard.</p>
+      <p class="pt">Pipeline de NLP de ponta a ponta sobre o discurso da eleição de 2022 no Telegram: coleta automatizada, tradução neural, classificação com BART zero-shot e regex, e painel em Streamlit.</p>
+    </li>
+    <li>
+      <div class="head"><a href="https://github.com/luisgbamaral/apuracao-2026-2turno">apuracao-2026-2turno</a><span class="chip lang-chip">PT</span><span class="chip">Python</span></div>
+      <p class="en">Live count of the 2026 presidential runoff from TSE public data, for Brazil, states and municipalities.</p>
+      <p class="pt">Apuração em tempo real do 2º turno presidencial de 2026 (TSE): Brasil, estados e municípios.</p>
+    </li>
+    <li>
+      <div class="head"><a href="https://github.com/luisgbamaral/worldcup">worldcup</a><span class="chip lang-chip">PT</span><span class="chip">Python</span></div>
+      <p class="en">International football analytics and 2026 World Cup forecasting: Polars/Parquet pipeline, self-computed Elo ratings, walk-forward validation and tested code.</p>
+      <p class="pt">Análise de futebol internacional e previsão da Copa de 2026: pipeline em Polars/Parquet, Elo calculado no próprio código, validação walk-forward e código testado.</p>
+    </li>
+    <li>
+      <div class="head"><a href="https://github.com/luisgbamaral/IDHM">IDHM</a><span class="chip lang-chip">PT</span><span class="chip">Jupyter</span></div>
+      <p class="en">Exploratory analysis and modeling of Brazil's municipal Human Development Index (course project, group work).</p>
+      <p class="pt">Análise exploratória e modelagem do IDHM dos municípios brasileiros (projeto de disciplina, em grupo).</p>
+    </li>
+  </ul>
+</section>
+
+<section id="experience">
+  <h2><span class="en">Experience</span><span class="pt">Experiência</span></h2>
+  <ul class="xp">
+    <li><span><strong><span class="en">Research Associate, Causal Inference and Data Science</span><span class="pt">Pesquisador Associado (Inferência Causal e Ciência de Dados)</span></strong>, <span class="en">LEME</span><span class="pt">Leme</span></span><span class="when"><span class="en">Mar. 2026 – present</span><span class="pt">mar. 2026 – atual</span></span></li>
+    <li><span><strong><span class="en">Founder and CTO</span><span class="pt">Fundador e CTO</span></strong>, PredIATech</span><span class="when"><span class="en">Jan. 2025 – present</span><span class="pt">jan. 2025 – atual</span></span></li>
+    <li><span><strong><span class="en">Research Consultant, Armed Violence Data</span><span class="pt">Consultor de Pesquisa, Dados de Violência Armada</span></strong>, <span class="en">researchers at the University of California San Diego</span><span class="pt">pesquisadores da Universidade da Califórnia em San Diego</span></span><span class="when"><span class="en">Aug. – Dec. 2026</span><span class="pt">ago. – dez. 2026</span></span></li>
+    <li><span><strong><span class="en">AI Research Fellow</span><span class="pt">Bolsista de IA</span></strong>, <span class="en">Federation of Industries of the State of Pernambuco (FIEPE)</span><span class="pt">Federação das Indústrias do Estado de Pernambuco (FIEPE)</span></span><span class="when"><span class="en">Aug. 2025 – Aug. 2026</span><span class="pt">ago. 2025 – ago. 2026</span></span></li>
+    <li><span><strong><span class="en">Data Engineer, Research Fellow</span><span class="pt">Engenheiro de Dados (Bolsista)</span></strong>, <span class="en">Government of the State of Pernambuco</span><span class="pt">Governo do Estado de Pernambuco</span></span><span class="when"><span class="en">Jan. 2025 – Jun. 2026</span><span class="pt">jan. 2025 – jun. 2026</span></span></li>
+    <li><span><strong><span class="en">Socioeconomic Data Coordinator (consultant)</span><span class="pt">Coordenador de Dados Socioeconômicos (consultor)</span></strong>, Cooperativa BDI</span><span class="when"><span class="en">Oct. 2025 – Feb. 2026</span><span class="pt">out. 2025 – fev. 2026</span></span></li>
+    <li><span><strong><span class="en">Volunteer Data Coder</span><span class="pt">Codificador voluntário</span></strong>, <span class="en">University of Oxford, COVID-19 Government Response Tracker</span><span class="pt">Universidade de Oxford, COVID-19 Government Response Tracker</span></span><span class="when"><span class="en">Jul. 2022 – Mar. 2023</span><span class="pt">jul. 2022 – mar. 2023</span></span></li>
+    <li><span><strong><span class="en">Macroeconomic Research Intern</span><span class="pt">Estagiário de Pesquisa Macroeconômica</span></strong>, Itaú Asset Management</span><span class="when"><span class="en">Feb. 2022 – Dec. 2023</span><span class="pt">fev. 2022 – dez. 2023</span></span></li>
+    <li><span><strong><span class="en">Product Management Intern</span><span class="pt">Estagiário de Gestão de Produtos</span></strong>, XP Inc.</span><span class="when"><span class="en">Mar. 2021 – Feb. 2022</span><span class="pt">mar. 2021 – fev. 2022</span></span></li>
+    <li><span><strong><span class="en">Undergraduate Research Fellow</span><span class="pt">Bolsista de Iniciação Científica</span></strong>, CNPq</span><span class="when"><span class="en">Aug. 2020 – Aug. 2022</span><span class="pt">ago. 2020 – ago. 2022</span></span></li>
+  </ul>
+
+  <h4><span class="en">Education</span><span class="pt">Formação</span></h4>
+  <ul class="xp">
+    <li><span><strong><span class="en">MSc in Computer Science</span><span class="pt">Mestrado em Ciência da Computação</span></strong>, <span class="en">Federal University of Pernambuco (UFPE)</span><span class="pt">Universidade Federal de Pernambuco (UFPE)</span></span><span class="when"><span class="en">2024 – 2027 (expected)</span><span class="pt">2024 – 2027 (previsto)</span></span></li>
+    <li><span><strong><span class="en">BSc in Economics</span><span class="pt">Bacharelado em Economia</span></strong>, <span class="en">University of São Paulo (USP)</span><span class="pt">Universidade de São Paulo (USP)</span></span><span class="when">2020 – 2023</span></li>
+  </ul>
+
+  <h4><span class="en">Service</span><span class="pt">Serviço acadêmico</span></h4>
+  <ul class="xp">
+    <li><span><span class="en">Invited reviewer, IJCNN 2027 (International Joint Conference on Neural Networks)</span><span class="pt">Revisor convidado, IJCNN 2027 (International Joint Conference on Neural Networks)</span></span></li>
+  </ul>
+</section>
 
 </main>
+
+<footer>
+  <span class="en">Last updated: December 2026.</span><span class="pt">Atualizado em dezembro de 2026.</span>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll(".lang button");
+  function setLang(l) {
+    l = l === "pt" ? "pt" : "en";
+    root.dataset.lang = l;
+    root.lang = l === "pt" ? "pt-BR" : "en";
+    localStorage.setItem("lang", l);
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
+  }
+  buttons.forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+  setLang(new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || "en");
+</script>
 </body>
 </html>
